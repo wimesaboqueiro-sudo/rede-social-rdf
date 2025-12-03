@@ -1,0 +1,36 @@
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix ex: <http://example.org/> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix schema: <http://schema.org/> .
+
+ex:Carlos a foaf:Person ;
+    schema:areaOfStudy "Web Semântica"@pt ;
+    schema:follows ex:Maria ;
+    schema:homeLocation "Florianópolis"@pt ;
+    schema:jobTitle "Estudante"@pt ;
+    foaf:knows ex:Joao ;
+    foaf:name "Carlos"@pt .
+
+ex:Joao a foaf:Person ;
+    schema:homeLocation "Florianópolis"@pt ;
+    schema:jobTitle "Pesquisador em Ciência de Dados"@pt ;
+    schema:memberOf ex:ProjetoDadosAbertos ;
+    foaf:knows ex:Carlos,
+        ex:Maria ;
+    foaf:name "João"@pt .
+
+ex:ProjetoDadosAbertos a schema:Project ;
+    dcterms:contributor ex:Joao,
+        ex:Maria ;
+    dcterms:description "Projeto voltado a disponibilizar dados abertos para aplicações urbanas."@pt ;
+    dcterms:title "Dados Abertos para Cidades Inteligentes"@pt .
+
+ex:Maria a foaf:Person ;
+    schema:affiliation "UFSC"@pt ;
+    schema:homeLocation "Florianópolis"@pt ;
+    schema:interest "Ontologias"@pt ;
+    schema:jobTitle "Professora"@pt ;
+    schema:memberOf ex:ProjetoDadosAbertos ;
+    foaf:mbox <mailto:maria@ufsc.br> ;
+    foaf:name "Maria"@pt .
+
